@@ -1,19 +1,46 @@
 package waffles.utils.tools.patterns.properties.checks;
 
+import waffles.utils.tools.patterns.properties.Immutable;
+
 /**
- * A {@code Permeable} object can be transparent depending on conditions.
+ * A {@code Permeable} object has a translucence state.
  *
  * @author Waffles
  * @since 05 Apr 2025
  * @version 1.1
+ * 
+ * 
+ * @see Immutable
  */
 @FunctionalInterface
-public interface Permeable
+public interface Permeable extends Immutable
 {
 	/**
-	 * Returns the transparency of the {@code Permeable}.
+	 * A {@code Mutable Permeable} can change its own translucence.
+	 *
+	 * @author Waffles
+	 * @since Dec 31, 2026
+	 * @version 1.1
+	 *
 	 * 
-	 * @return  a transparency state
+	 * @see Immutable
+	 * @see Permeable
 	 */
-	public abstract boolean isTransparent();
+	public static interface Mutable extends Permeable, Immutable.Mutable
+	{
+		/**
+		 * Changes the translucence of the {@code Permeable}.
+		 * 
+		 * @param t  a translucence
+		 */
+		public abstract void setTranslucence(boolean t);
+	}
+	
+	
+	/**
+	 * Returns the translucence of the {@code Permeable}.
+	 * 
+	 * @return  a translucence
+	 */
+	public abstract boolean isTranslucent();
 }
